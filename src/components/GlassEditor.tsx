@@ -433,6 +433,193 @@ border-radius: ${config.borderRadius}px;`
                 </div>
               </div>
             </div>
+
+            {/* Additional Context Previews */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6 mb-4">
+              {/* Card Preview */}
+              <div className="relative h-48 rounded-lg overflow-hidden bg-gradient-to-br from-cyan-400 via-blue-500 to-purple-600 p-4 flex items-center justify-center">
+                <div
+                  className="relative w-full transition-all duration-300 z-10 space-y-3"
+                  style={{
+                    backdropFilter: `blur(${config.blur}px)`,
+                    WebkitBackdropFilter: `blur(${config.blur}px)`,
+                    background: hexToRgba(config.backgroundColor, config.backgroundOpacity / 100),
+                    border: `${config.borderWidth}px solid ${hexToRgba(config.backgroundColor, config.borderOpacity / 100)}`,
+                    borderRadius: `${config.borderRadius}px`,
+                    padding: '1rem'
+                  }}
+                >
+                  {/* Menu Item 1 */}
+                  <div className="flex items-center gap-3 cursor-pointer hover:translate-x-1 transition-transform">
+                    <div className="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center backdrop-blur-sm">
+                      <svg className="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
+                      </svg>
+                    </div>
+                    <span className="text-sm font-medium text-white">New Liquid Glass Design</span>
+                  </div>
+                  
+                  {/* Menu Item 2 */}
+                  <div className="flex items-center gap-3 cursor-pointer hover:translate-x-1 transition-transform">
+                    <div className="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center backdrop-blur-sm">
+                      <svg className="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
+                      </svg>
+                    </div>
+                    <span className="text-sm font-medium text-white">UI Designer</span>
+                  </div>
+                  
+                  {/* Menu Item 3 */}
+                  <div className="flex items-center gap-3 cursor-pointer hover:translate-x-1 transition-transform">
+                    <div className="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center backdrop-blur-sm">
+                      <svg className="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                      </svg>
+                    </div>
+                    <span className="text-sm font-medium text-white">Dribbble</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Image Background Preview */}
+              <div className="relative h-48 rounded-lg overflow-hidden bg-gradient-to-br from-orange-400 via-rose-400 to-purple-600 p-4 flex items-center justify-center">
+                {/* Simulate texture */}
+                <div className="absolute inset-0 opacity-20 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGRlZnM+PHBhdHRlcm4gaWQ9ImdyaWQiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHBhdGggZD0iTSAwIDEwIEwgNDAgMTAgTSAxMCAwIEwgMTAgNDAgTSAwIDIwIEwgNDAgMjAgTSAyMCAwIEwgMjAgNDAgTSAwIDMwIEwgNDAgMzAgTSAzMCAwIEwgMzAgNDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMSIvPjwvcGF0dGVybj48L2RlZnM+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0idXJsKCNncmlkKSIgLz48L3N2Zz4=')]"></div>
+                <div
+                  className="transition-all duration-300 px-6 py-4"
+                  style={{
+                    backdropFilter: `blur(${config.blur}px)`,
+                    WebkitBackdropFilter: `blur(${config.blur}px)`,
+                    background: hexToRgba(config.backgroundColor, config.backgroundOpacity / 100),
+                    border: `${config.borderWidth}px solid ${hexToRgba(config.backgroundColor, config.borderOpacity / 100)}`,
+                    borderRadius: `${config.borderRadius}px`
+                  }}
+                >
+                  <p className="text-sm font-medium text-white text-center">Over Texture</p>
+                </div>
+              </div>
+
+              {/* Success Modal Preview */}
+              <div className="relative h-80 rounded-lg overflow-hidden bg-gradient-to-br from-teal-400 via-cyan-500 to-blue-500 p-8 flex items-center justify-center">
+                {/* Decorative blurred orbs */}
+                <div className="absolute top-4 left-4 w-24 h-24 bg-yellow-300/40 rounded-full blur-2xl"></div>
+                <div className="absolute bottom-4 right-4 w-32 h-32 bg-green-300/30 rounded-full blur-3xl"></div>
+                
+                <div
+                  className="relative transition-all duration-300 p-8 flex flex-col items-center text-center space-y-4 min-w-[200px]"
+                  style={{
+                    backdropFilter: `blur(${config.blur}px)`,
+                    WebkitBackdropFilter: `blur(${config.blur}px)`,
+                    background: hexToRgba(config.backgroundColor, config.backgroundOpacity / 100),
+                    border: `${config.borderWidth}px solid ${hexToRgba(config.backgroundColor, config.borderOpacity / 100)}`,
+                    borderRadius: `${config.borderRadius}px`
+                  }}
+                >
+                  {/* Success Icon */}
+                  <div 
+                    className="w-16 h-16 rounded-full flex items-center justify-center"
+                    style={{
+                      backdropFilter: `blur(${Math.max(config.blur * 0.8, 6)}px)`,
+                      WebkitBackdropFilter: `blur(${Math.max(config.blur * 0.8, 6)}px)`,
+                      background: hexToRgba('#ffffff', Math.min(config.backgroundOpacity * 1.8, 100) / 100),
+                      border: `1px solid ${hexToRgba('#ffffff', 0.3)}`
+                    }}
+                  >
+                    <svg className="w-8 h-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
+                    </svg>
+                  </div>
+                  
+                  <div className="space-y-2">
+                    <h4 className="text-xl font-bold text-white drop-shadow-lg">Success!</h4>
+                    <p className="text-sm text-white/90 drop-shadow-md">Your task is completed</p>
+                  </div>
+                  
+                  <button
+                    className="px-6 py-2 rounded-full text-white text-sm font-medium transition-all hover:scale-105"
+                    style={{
+                      backdropFilter: `blur(${Math.max(config.blur * 0.8, 6)}px)`,
+                      WebkitBackdropFilter: `blur(${Math.max(config.blur * 0.8, 6)}px)`,
+                      background: hexToRgba('#ffffff', Math.min(config.backgroundOpacity * 2, 100) / 100),
+                      border: `1px solid ${hexToRgba('#ffffff', Math.min(config.borderOpacity * 1.5, 100) / 100)}`
+                    }}
+                  >
+                    Continue
+                  </button>
+                </div>
+              </div>
+
+              {/* Error Modal Preview */}
+              <div className="relative h-80 rounded-lg overflow-hidden bg-gradient-to-br from-blue-400 via-indigo-500 to-purple-600 p-8 flex items-center justify-center">
+                {/* Decorative blurred orbs */}
+                <div className="absolute top-4 right-4 w-28 h-28 bg-orange-400/40 rounded-full blur-2xl"></div>
+                <div className="absolute bottom-4 left-4 w-24 h-24 bg-pink-400/30 rounded-full blur-3xl"></div>
+                
+                <div
+                  className="relative transition-all duration-300 p-8 flex flex-col items-center text-center space-y-4 min-w-[200px]"
+                  style={{
+                    backdropFilter: `blur(${config.blur}px)`,
+                    WebkitBackdropFilter: `blur(${config.blur}px)`,
+                    background: hexToRgba(config.backgroundColor, config.backgroundOpacity / 100),
+                    border: `${config.borderWidth}px solid ${hexToRgba(config.backgroundColor, config.borderOpacity / 100)}`,
+                    borderRadius: `${config.borderRadius}px`
+                  }}
+                >
+                  {/* Error Icon */}
+                  <div 
+                    className="w-16 h-16 rounded-full flex items-center justify-center"
+                    style={{
+                      backdropFilter: `blur(${Math.max(config.blur * 0.8, 6)}px)`,
+                      WebkitBackdropFilter: `blur(${Math.max(config.blur * 0.8, 6)}px)`,
+                      background: hexToRgba('#ffffff', Math.min(config.backgroundOpacity * 1.8, 100) / 100),
+                      border: `1px solid ${hexToRgba('#ffffff', 0.3)}`
+                    }}
+                  >
+                    <svg className="w-8 h-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                  </div>
+                  
+                  <div className="space-y-2">
+                    <h4 className="text-xl font-bold text-white drop-shadow-lg">Oh No!</h4>
+                    <p className="text-sm text-white/90 drop-shadow-md">Something went wrong<br />please try again</p>
+                  </div>
+                  
+                  <button
+                    className="px-6 py-2 rounded-full text-white text-sm font-medium transition-all hover:scale-105"
+                    style={{
+                      backdropFilter: `blur(${Math.max(config.blur * 0.8, 6)}px)`,
+                      WebkitBackdropFilter: `blur(${Math.max(config.blur * 0.8, 6)}px)`,
+                      background: hexToRgba('#ffffff', Math.min(config.backgroundOpacity * 2, 100) / 100),
+                      border: `1px solid ${hexToRgba('#ffffff', Math.min(config.borderOpacity * 1.5, 100) / 100)}`
+                    }}
+                  >
+                    Try Again
+                  </button>
+                </div>
+              </div>
+
+              {/* Navigation Bar Preview */}
+              <div className="relative h-48 rounded-lg overflow-hidden bg-gradient-to-b from-indigo-600 to-purple-700 sm:col-span-2 p-4">
+                <div
+                  className="w-full flex items-center justify-between px-6 py-3 transition-all duration-300"
+                  style={{
+                    backdropFilter: `blur(${config.blur}px)`,
+                    WebkitBackdropFilter: `blur(${config.blur}px)`,
+                    background: hexToRgba(config.backgroundColor, config.backgroundOpacity / 100),
+                    border: `${config.borderWidth}px solid ${hexToRgba(config.backgroundColor, config.borderOpacity / 100)}`,
+                    borderRadius: `${config.borderRadius}px`
+                  }}
+                >
+                  <span className="text-white font-semibold text-sm">Navigation Bar</span>
+                  <div className="flex gap-4">
+                    <span className="text-white/90 text-xs cursor-pointer hover:text-white">Home</span>
+                    <span className="text-white/90 text-xs cursor-pointer hover:text-white">About</span>
+                    <span className="text-white/90 text-xs cursor-pointer hover:text-white">Contact</span>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
 
           {/* CSS Code */}
