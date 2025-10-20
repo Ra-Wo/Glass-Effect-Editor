@@ -213,14 +213,29 @@ export default function GlassEditor() {
     }
   };
 
-  // Generate CSS string from config
-  const generateCSS = (cfg: GlassConfig = config) => {
+  // Generate CSS string from config - always shows both light and dark
+  const generateCSS = () => {
+    const getCSSBlock = (cfg: GlassConfig) => `backdrop-filter: blur(${cfg.blur}px);
+background: ${hexToRgba(cfg.backgroundColor, cfg.backgroundOpacity / 100)};
+border: ${cfg.borderWidth}px solid ${hexToRgba(cfg.backgroundColor, cfg.borderOpacity / 100)};
+border-radius: ${cfg.borderRadius}px;`;
+
+    return `/* Light Mode */
+.glass-light {
+  ${getCSSBlock(lightConfig)}
+}
+
+/* Dark Mode */
+.glass-dark {
+  ${getCSSBlock(darkConfig)}
+}`;
+  };
+
+  // Helper function to generate CSS for a single config
+  const generateSingleCSS = (cfg: GlassConfig) => {
     return `backdrop-filter: blur(${cfg.blur}px);
 background: ${hexToRgba(cfg.backgroundColor, cfg.backgroundOpacity / 100)};
-border: ${cfg.borderWidth}px solid ${hexToRgba(
-      cfg.backgroundColor,
-      cfg.borderOpacity / 100
-    )};
+border: ${cfg.borderWidth}px solid ${hexToRgba(cfg.backgroundColor, cfg.borderOpacity / 100)};
 border-radius: ${cfg.borderRadius}px;`;
   };
 
@@ -242,7 +257,7 @@ border-radius: ${cfg.borderRadius}px;`;
             ),
           },
           borderRadius: `${lightConfig.borderRadius}px`,
-          css: generateCSS(lightConfig),
+          css: generateSingleCSS(lightConfig),
         },
         dark: {
           blur: `${darkConfig.blur}px`,
@@ -258,7 +273,7 @@ border-radius: ${cfg.borderRadius}px;`;
             ),
           },
           borderRadius: `${darkConfig.borderRadius}px`,
-          css: generateCSS(darkConfig),
+          css: generateSingleCSS(darkConfig),
         },
       },
       null,
