@@ -20,6 +20,146 @@ type GlassConfig = {
   backgroundColor: string;
 };
 
+type Preset = {
+  label: string;
+  config: GlassConfig;
+};
+
+const PRESETS: Preset[] = [
+  {
+    label: "✨ Subtle",
+    config: {
+      blur: 8,
+      backgroundOpacity: 10,
+      borderOpacity: 10,
+      borderWidth: 1,
+      borderRadius: 16,
+      backgroundColor: "#ffffff",
+    },
+  },
+  {
+    label: "🌫️ Ultra Light",
+    config: {
+      blur: 6,
+      backgroundOpacity: 5,
+      borderOpacity: 8,
+      borderWidth: 1,
+      borderRadius: 12,
+      backgroundColor: "#ffffff",
+    },
+  },
+  {
+    label: "🪟 Classic",
+    config: {
+      blur: 12,
+      backgroundOpacity: 15,
+      borderOpacity: 20,
+      borderWidth: 1,
+      borderRadius: 16,
+      backgroundColor: "#ffffff",
+    },
+  },
+  {
+    label: "❄️ Heavy Frost",
+    config: {
+      blur: 16,
+      backgroundOpacity: 20,
+      borderOpacity: 30,
+      borderWidth: 2,
+      borderRadius: 24,
+      backgroundColor: "#ffffff",
+    },
+  },
+  {
+    label: "💜 Purple Vibe",
+    config: {
+      blur: 12,
+      backgroundOpacity: 15,
+      borderOpacity: 50,
+      borderWidth: 2,
+      borderRadius: 20,
+      backgroundColor: "#a855f7",
+    },
+  },
+  {
+    label: "💎 Blue Glass",
+    config: {
+      blur: 14,
+      backgroundOpacity: 18,
+      borderOpacity: 45,
+      borderWidth: 2,
+      borderRadius: 20,
+      backgroundColor: "#3b82f6",
+    },
+  },
+  {
+    label: "🌸 Pink Neon",
+    config: {
+      blur: 20,
+      backgroundOpacity: 8,
+      borderOpacity: 60,
+      borderWidth: 2,
+      borderRadius: 16,
+      backgroundColor: "#ec4899",
+    },
+  },
+  {
+    label: "🌊 Cyan Glow",
+    config: {
+      blur: 18,
+      backgroundOpacity: 12,
+      borderOpacity: 55,
+      borderWidth: 2,
+      borderRadius: 18,
+      backgroundColor: "#06b6d4",
+    },
+  },
+  {
+    label: "🌿 Emerald",
+    config: {
+      blur: 10,
+      backgroundOpacity: 25,
+      borderOpacity: 35,
+      borderWidth: 1,
+      borderRadius: 14,
+      backgroundColor: "#10b981",
+    },
+  },
+  {
+    label: "🔥 Amber Warm",
+    config: {
+      blur: 15,
+      backgroundOpacity: 22,
+      borderOpacity: 40,
+      borderWidth: 2,
+      borderRadius: 22,
+      backgroundColor: "#f59e0b",
+    },
+  },
+  {
+    label: "🌐 Ultra Blur",
+    config: {
+      blur: 24,
+      backgroundOpacity: 30,
+      borderOpacity: 45,
+      borderWidth: 2,
+      borderRadius: 28,
+      backgroundColor: "#ffffff",
+    },
+  },
+  {
+    label: "🚫 No Blur",
+    config: {
+      blur: 0,
+      backgroundOpacity: 40,
+      borderOpacity: 30,
+      borderWidth: 1,
+      borderRadius: 12,
+      backgroundColor: "#ffffff",
+    },
+  },
+];
+
 /**
  * GlassEditor - Interactive glassmorphism style editor
  * Allows real-time modification of all glass properties with live preview and JSON export
@@ -76,10 +216,7 @@ export default function GlassEditor() {
   // Generate CSS string from config
   const generateCSS = (cfg: GlassConfig = config) => {
     return `backdrop-filter: blur(${cfg.blur}px);
-background: ${hexToRgba(
-      cfg.backgroundColor,
-      cfg.backgroundOpacity / 100
-    )};
+background: ${hexToRgba(cfg.backgroundColor, cfg.backgroundOpacity / 100)};
 border: ${cfg.borderWidth}px solid ${hexToRgba(
       cfg.backgroundColor,
       cfg.borderOpacity / 100
@@ -99,7 +236,10 @@ border-radius: ${cfg.borderRadius}px;`;
           ),
           border: {
             width: `${lightConfig.borderWidth}px`,
-            color: hexToRgba(lightConfig.backgroundColor, lightConfig.borderOpacity / 100),
+            color: hexToRgba(
+              lightConfig.backgroundColor,
+              lightConfig.borderOpacity / 100
+            ),
           },
           borderRadius: `${lightConfig.borderRadius}px`,
           css: generateCSS(lightConfig),
@@ -112,7 +252,10 @@ border-radius: ${cfg.borderRadius}px;`;
           ),
           border: {
             width: `${darkConfig.borderWidth}px`,
-            color: hexToRgba(darkConfig.backgroundColor, darkConfig.borderOpacity / 100),
+            color: hexToRgba(
+              darkConfig.backgroundColor,
+              darkConfig.borderOpacity / 100
+            ),
           },
           borderRadius: `${darkConfig.borderRadius}px`,
           css: generateCSS(darkConfig),
@@ -134,7 +277,7 @@ border-radius: ${cfg.borderRadius}px;`;
           Design your perfect glassmorphism style. Adjust properties in
           real-time and export the code.
         </p>
-        
+
         {/* Mode Toggle */}
         <div className="flex justify-center gap-2">
           <Button
@@ -157,341 +300,160 @@ border-radius: ${cfg.borderRadius}px;`;
       {/* Main Editor Layout */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
         {/* Left: Controls */}
-        <Card>
-          <CardHeader>
-            <CardTitle>Controls</CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-6">
-            {/* Blur Control */}
-            <div className="space-y-2">
-              <div className="flex justify-between items-center">
-                <Label>Backdrop Blur</Label>
-                <span className="text-sm font-mono text-muted-foreground">
-                  {config.blur}px
-                </span>
-              </div>
-              <Slider
-                value={[config.blur]}
-                onValueChange={(val: number[]) =>
-                  setConfig({ ...config, blur: val[0] })
-                }
-                min={0}
-                max={40}
-                step={1}
-              />
-            </div>
-
-            {/* Background Opacity */}
-            <div className="space-y-2">
-              <div className="flex justify-between items-center">
-                <Label>Background Opacity</Label>
-                <span className="text-sm font-mono text-muted-foreground">
-                  {config.backgroundOpacity}%
-                </span>
-              </div>
-              <Slider
-                value={[config.backgroundOpacity]}
-                onValueChange={(val: number[]) =>
-                  setConfig({ ...config, backgroundOpacity: val[0] })
-                }
-                min={0}
-                max={100}
-                step={1}
-              />
-            </div>
-
-            {/* Background Color */}
-            <div className="space-y-2">
-              <Label>Background Color</Label>
-              <div className="space-y-3 p-4 bg-muted rounded-lg">
-                <HexColorPicker
-                  color={config.backgroundColor}
-                  onChange={(color) =>
-                    setConfig({ ...config, backgroundColor: color })
+        <div>
+          <Card>
+            <CardHeader>
+              <CardTitle>Controls</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-6">
+              {/* Blur Control */}
+              <div className="space-y-2">
+                <div className="flex justify-between items-center">
+                  <Label>Backdrop Blur</Label>
+                  <span className="text-sm font-mono text-muted-foreground">
+                    {config.blur}px
+                  </span>
+                </div>
+                <Slider
+                  value={[config.blur]}
+                  onValueChange={(val: number[]) =>
+                    setConfig({ ...config, blur: val[0] })
                   }
-                  style={{ width: "100%", height: "150px" }}
-                />
-                <Input
-                  type="text"
-                  value={config.backgroundColor}
-                  onChange={(e) =>
-                    setConfig({ ...config, backgroundColor: e.target.value })
-                  }
-                  placeholder="#ffffff"
-                  className="font-mono text-sm"
+                  min={0}
+                  max={40}
+                  step={1}
                 />
               </div>
-            </div>
 
-            {/* Border Opacity */}
-            <div className="space-y-2">
-              <div className="flex justify-between items-center">
-                <Label>Border Opacity</Label>
-                <span className="text-sm font-mono text-muted-foreground">
-                  {config.borderOpacity}%
-                </span>
+              {/* Background Opacity */}
+              <div className="space-y-2">
+                <div className="flex justify-between items-center">
+                  <Label>Background Opacity</Label>
+                  <span className="text-sm font-mono text-muted-foreground">
+                    {config.backgroundOpacity}%
+                  </span>
+                </div>
+                <Slider
+                  value={[config.backgroundOpacity]}
+                  onValueChange={(val: number[]) =>
+                    setConfig({ ...config, backgroundOpacity: val[0] })
+                  }
+                  min={0}
+                  max={100}
+                  step={1}
+                />
               </div>
-              <Slider
-                value={[config.borderOpacity]}
-                onValueChange={(val: number[]) =>
-                  setConfig({ ...config, borderOpacity: val[0] })
-                }
-                min={0}
-                max={100}
-                step={1}
-              />
-            </div>
 
-            {/* Border Width */}
-            <div className="space-y-2">
-              <div className="flex justify-between items-center">
-                <Label>Border Width</Label>
-                <span className="text-sm font-mono text-muted-foreground">
-                  {config.borderWidth}px
-                </span>
+              {/* Background Color */}
+              <div className="space-y-2">
+                <Label>Background Color</Label>
+                <div className="space-y-3 p-4 bg-muted rounded-lg">
+                  <HexColorPicker
+                    color={config.backgroundColor}
+                    onChange={(color) =>
+                      setConfig({ ...config, backgroundColor: color })
+                    }
+                    style={{ width: "100%", height: "150px" }}
+                  />
+                  <Input
+                    type="text"
+                    value={config.backgroundColor}
+                    onChange={(e) =>
+                      setConfig({ ...config, backgroundColor: e.target.value })
+                    }
+                    placeholder="#ffffff"
+                    className="font-mono text-sm"
+                  />
+                </div>
               </div>
-              <Slider
-                value={[config.borderWidth]}
-                onValueChange={(val: number[]) =>
-                  setConfig({ ...config, borderWidth: val[0] })
-                }
-                min={0}
-                max={8}
-                step={1}
-              />
-            </div>
 
-            {/* Border Radius */}
-            <div className="space-y-2">
-              <div className="flex justify-between items-center">
-                <Label>Border Radius</Label>
-                <span className="text-sm font-mono text-muted-foreground">
-                  {config.borderRadius}px
-                </span>
+              {/* Border Opacity */}
+              <div className="space-y-2">
+                <div className="flex justify-between items-center">
+                  <Label>Border Opacity</Label>
+                  <span className="text-sm font-mono text-muted-foreground">
+                    {config.borderOpacity}%
+                  </span>
+                </div>
+                <Slider
+                  value={[config.borderOpacity]}
+                  onValueChange={(val: number[]) =>
+                    setConfig({ ...config, borderOpacity: val[0] })
+                  }
+                  min={0}
+                  max={100}
+                  step={1}
+                />
               </div>
-              <Slider
-                value={[config.borderRadius]}
-                onValueChange={(val: number[]) =>
-                  setConfig({ ...config, borderRadius: val[0] })
-                }
-                min={0}
-                max={48}
-                step={1}
-              />
-            </div>
 
-            {/* Preset Buttons */}
-            <div className="pt-4 space-y-2">
-              <Label>Quick Presets</Label>
-              <div className="grid grid-cols-2 gap-2">
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={() =>
-                    setConfig({
-                      blur: 8,
-                      backgroundOpacity: 10,
-                      borderOpacity: 10,
-                      borderWidth: 1,
-                      borderRadius: 16,
-                      backgroundColor: "#ffffff",
-                    })
+              {/* Border Width */}
+              <div className="space-y-2">
+                <div className="flex justify-between items-center">
+                  <Label>Border Width</Label>
+                  <span className="text-sm font-mono text-muted-foreground">
+                    {config.borderWidth}px
+                  </span>
+                </div>
+                <Slider
+                  value={[config.borderWidth]}
+                  onValueChange={(val: number[]) =>
+                    setConfig({ ...config, borderWidth: val[0] })
                   }
-                >
-                  ✨ Subtle
-                </Button>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={() =>
-                    setConfig({
-                      blur: 6,
-                      backgroundOpacity: 5,
-                      borderOpacity: 8,
-                      borderWidth: 1,
-                      borderRadius: 12,
-                      backgroundColor: "#ffffff",
-                    })
+                  min={0}
+                  max={8}
+                  step={1}
+                />
+              </div>
+
+              {/* Border Radius */}
+              <div className="space-y-2">
+                <div className="flex justify-between items-center">
+                  <Label>Border Radius</Label>
+                  <span className="text-sm font-mono text-muted-foreground">
+                    {config.borderRadius}px
+                  </span>
+                </div>
+                <Slider
+                  value={[config.borderRadius]}
+                  onValueChange={(val: number[]) =>
+                    setConfig({ ...config, borderRadius: val[0] })
                   }
-                >
-                  🌫️ Ultra Light
-                </Button>
+                  min={0}
+                  max={48}
+                  step={1}
+                />
+              </div>
+
+              {/* Preset Buttons */}
+              <div className="pt-4 space-y-2">
+                <Label>Quick Presets</Label>
+                <div className="grid grid-cols-2 gap-2">
+                  {PRESETS.map((preset, index) => (
+                    <Button
+                      key={index}
+                      variant="outline"
+                      size="sm"
+                      onClick={() => setConfig(preset.config)}
+                    >
+                      {preset.label}
+                    </Button>
+                  ))}
+                </div>
+              </div>
+
+              {/* Reset Button */}
+              <div className="pt-2">
                 <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={() =>
-                    setConfig({
-                      blur: 12,
-                      backgroundOpacity: 15,
-                      borderOpacity: 20,
-                      borderWidth: 1,
-                      borderRadius: 16,
-                      backgroundColor: "#ffffff",
-                    })
-                  }
+                  variant="destructive"
+                  className="w-full"
+                  onClick={handleReset}
                 >
-                  🪟 Classic
-                </Button>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={() =>
-                    setConfig({
-                      blur: 16,
-                      backgroundOpacity: 20,
-                      borderOpacity: 30,
-                      borderWidth: 2,
-                      borderRadius: 24,
-                      backgroundColor: "#ffffff",
-                    })
-                  }
-                >
-                  ❄️ Heavy Frost
-                </Button>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={() =>
-                    setConfig({
-                      blur: 12,
-                      backgroundOpacity: 15,
-                      borderOpacity: 50,
-                      borderWidth: 2,
-                      borderRadius: 20,
-                      backgroundColor: "#a855f7",
-                    })
-                  }
-                >
-                  💜 Purple Vibe
-                </Button>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={() =>
-                    setConfig({
-                      blur: 14,
-                      backgroundOpacity: 18,
-                      borderOpacity: 45,
-                      borderWidth: 2,
-                      borderRadius: 20,
-                      backgroundColor: "#3b82f6",
-                    })
-                  }
-                >
-                  💎 Blue Glass
-                </Button>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={() =>
-                    setConfig({
-                      blur: 20,
-                      backgroundOpacity: 8,
-                      borderOpacity: 60,
-                      borderWidth: 2,
-                      borderRadius: 16,
-                      backgroundColor: "#ec4899",
-                    })
-                  }
-                >
-                  🌸 Pink Neon
-                </Button>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={() =>
-                    setConfig({
-                      blur: 18,
-                      backgroundOpacity: 12,
-                      borderOpacity: 55,
-                      borderWidth: 2,
-                      borderRadius: 18,
-                      backgroundColor: "#06b6d4",
-                    })
-                  }
-                >
-                  🌊 Cyan Glow
-                </Button>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={() =>
-                    setConfig({
-                      blur: 10,
-                      backgroundOpacity: 25,
-                      borderOpacity: 35,
-                      borderWidth: 1,
-                      borderRadius: 14,
-                      backgroundColor: "#10b981",
-                    })
-                  }
-                >
-                  🌿 Emerald
-                </Button>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={() =>
-                    setConfig({
-                      blur: 15,
-                      backgroundOpacity: 22,
-                      borderOpacity: 40,
-                      borderWidth: 2,
-                      borderRadius: 22,
-                      backgroundColor: "#f59e0b",
-                    })
-                  }
-                >
-                  🔥 Amber Warm
-                </Button>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={() =>
-                    setConfig({
-                      blur: 24,
-                      backgroundOpacity: 30,
-                      borderOpacity: 45,
-                      borderWidth: 2,
-                      borderRadius: 28,
-                      backgroundColor: "#ffffff",
-                    })
-                  }
-                >
-                  🌐 Ultra Blur
-                </Button>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={() =>
-                    setConfig({
-                      blur: 0,
-                      backgroundOpacity: 40,
-                      borderOpacity: 30,
-                      borderWidth: 1,
-                      borderRadius: 12,
-                      backgroundColor: "#ffffff",
-                    })
-                  }
-                >
-                  🚫 No Blur
+                  ↻ Reset to Default
                 </Button>
               </div>
-            </div>
-
-            {/* Reset Button */}
-            <div className="pt-2">
-              <Button
-                variant="destructive"
-                className="w-full"
-                onClick={handleReset}
-              >
-                ↻ Reset to Default
-              </Button>
-            </div>
-          </CardContent>
-        </Card>
-
+            </CardContent>
+          </Card>
+        </div>
         {/* Right: Preview & Code */}
         <div className="space-y-6">
           {/* Live Preview */}
@@ -503,7 +465,9 @@ border-radius: ${cfg.borderRadius}px;`;
               {/* Main Preview - Visa Card */}
               <div className="relative min-h-[300px] rounded-lg overflow-hidden bg-gradient-to-br from-purple-600 via-pink-500 to-blue-600 p-8 flex items-center justify-center">
                 <div
-                  className={cn("w-full max-w-sm h-56 transition-all duration-300 flex flex-col justify-between p-6")}
+                  className={cn(
+                    "w-full max-w-sm h-56 transition-all duration-300 flex flex-col justify-between p-6"
+                  )}
                   style={{
                     backdropFilter: `blur(${config.blur}px)`,
                     WebkitBackdropFilter: `blur(${config.blur}px)`,
@@ -521,9 +485,9 @@ border-radius: ${cfg.borderRadius}px;`;
                   {/* Card Header with Visa Logo */}
                   <div className="flex justify-between items-start">
                     <div className="w-16 h-12 flex items-center justify-center">
-                      <Image 
-                        src="/visa-logo.svg" 
-                        alt="Visa" 
+                      <Image
+                        src="/visa-logo.svg"
+                        alt="Visa"
                         width={64}
                         height={48}
                         className="drop-shadow-lg"
@@ -535,22 +499,34 @@ border-radius: ${cfg.borderRadius}px;`;
                   <div className="space-y-4">
                     <div className="text-white drop-shadow-lg">
                       <p className="text-xs opacity-70 mb-2">Card Number</p>
-                      <p className="text-2xl font-mono tracking-widest">4532 •••• •••• 1234</p>
+                      <p className="text-2xl font-mono tracking-widest">
+                        4532 •••• •••• 1234
+                      </p>
                     </div>
 
                     {/* Card Details */}
                     <div className="grid grid-cols-3 gap-4">
                       <div>
-                        <p className="text-xs text-white/70 drop-shadow">CARDHOLDER</p>
-                        <p className="text-sm font-semibold text-white drop-shadow-lg">JOHN DOE</p>
+                        <p className="text-xs text-white/70 drop-shadow">
+                          CARDHOLDER
+                        </p>
+                        <p className="text-sm font-semibold text-white drop-shadow-lg">
+                          JOHN DOE
+                        </p>
                       </div>
                       <div>
-                        <p className="text-xs text-white/70 drop-shadow">EXPIRES</p>
-                        <p className="text-sm font-semibold text-white drop-shadow-lg">12/28</p>
+                        <p className="text-xs text-white/70 drop-shadow">
+                          EXPIRES
+                        </p>
+                        <p className="text-sm font-semibold text-white drop-shadow-lg">
+                          12/28
+                        </p>
                       </div>
                       <div>
                         <p className="text-xs text-white/70 drop-shadow">CVV</p>
-                        <p className="text-sm font-semibold text-white drop-shadow-lg">•••</p>
+                        <p className="text-sm font-semibold text-white drop-shadow-lg">
+                          •••
+                        </p>
                       </div>
                     </div>
                   </div>
@@ -559,7 +535,6 @@ border-radius: ${cfg.borderRadius}px;`;
 
               {/* Component Showcase Grid */}
               <div className="space-y-3">
-                <h4 className="text-sm font-semibold">Component Examples</h4>
                 <div className="grid grid-cols-2 gap-3">
                   {/* Card Component */}
                   <div className="relative h-24 rounded-lg overflow-hidden bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 p-3 flex flex-col justify-center">
@@ -579,8 +554,12 @@ border-radius: ${cfg.borderRadius}px;`;
                         borderRadius: `${config.borderRadius}px`,
                       }}
                     >
-                      <p className="text-xs font-semibold text-white drop-shadow">Card</p>
-                      <p className="text-xs text-white/80 drop-shadow">Glass style</p>
+                      <p className="text-xs font-semibold text-white drop-shadow">
+                        Card
+                      </p>
+                      <p className="text-xs text-white/80 drop-shadow">
+                        Glass style
+                      </p>
                     </div>
                   </div>
 
@@ -624,8 +603,12 @@ border-radius: ${cfg.borderRadius}px;`;
                         borderRadius: `${config.borderRadius}px`,
                       }}
                     >
-                      <p className="text-xs font-semibold text-white drop-shadow">Modal</p>
-                      <p className="text-xs text-white/80 drop-shadow">Dialog content</p>
+                      <p className="text-xs font-semibold text-white drop-shadow">
+                        Modal
+                      </p>
+                      <p className="text-xs text-white/80 drop-shadow">
+                        Dialog content
+                      </p>
                     </div>
                   </div>
 
@@ -647,9 +630,15 @@ border-radius: ${cfg.borderRadius}px;`;
                         borderRadius: `${config.borderRadius}px`,
                       }}
                     >
-                      <span className="text-xs text-white drop-shadow">Home</span>
-                      <span className="text-xs text-white drop-shadow">About</span>
-                      <span className="text-xs text-white drop-shadow">Contact</span>
+                      <span className="text-xs text-white drop-shadow">
+                        Home
+                      </span>
+                      <span className="text-xs text-white drop-shadow">
+                        About
+                      </span>
+                      <span className="text-xs text-white drop-shadow">
+                        Contact
+                      </span>
                     </nav>
                   </div>
                 </div>
@@ -658,10 +647,10 @@ border-radius: ${cfg.borderRadius}px;`;
           </Card>
 
           {/* CSS Code */}
-          <CodeBlock code={generateCSS()} language="css" className="border"/>
+          <CodeBlock code={generateCSS()} language="css" className="border" />
 
           {/* JSON Config */}
-          <CodeBlock code={generateJSON()} language="json" className="border"/>
+          <CodeBlock code={generateJSON()} language="json" className="border" />
         </div>
       </div>
     </div>
