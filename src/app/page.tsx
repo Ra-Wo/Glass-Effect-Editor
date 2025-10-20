@@ -1,5 +1,3 @@
-"use client"
-
 import GlassEditor from "@/components/GlassEditor"
 import ThemeToggle from "@/components/ThemeToggle"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
