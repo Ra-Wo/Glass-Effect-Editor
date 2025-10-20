@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import { HexColorPicker } from "react-colorful";
 import { cn } from "@/lib/utils";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -24,7 +25,8 @@ type GlassConfig = {
  * Allows real-time modification of all glass properties with live preview and JSON export
  */
 export default function GlassEditor() {
-  const [config, setConfig] = useState<GlassConfig>({
+  const [mode, setMode] = useState<"light" | "dark">("light");
+  const [lightConfig, setLightConfig] = useState<GlassConfig>({
     blur: 12,
     backgroundOpacity: 15,
     borderOpacity: 20,
@@ -33,7 +35,19 @@ export default function GlassEditor() {
     backgroundColor: "#ffffff",
   });
 
-  const defaultConfig: GlassConfig = {
+  const [darkConfig, setDarkConfig] = useState<GlassConfig>({
+    blur: 12,
+    backgroundOpacity: 15,
+    borderOpacity: 20,
+    borderWidth: 1,
+    borderRadius: 16,
+    backgroundColor: "#1a1a1a",
+  });
+
+  const config = mode === "light" ? lightConfig : darkConfig;
+  const setConfig = mode === "light" ? setLightConfig : setDarkConfig;
+
+  const defaultLightConfig: GlassConfig = {
     blur: 12,
     backgroundOpacity: 15,
     borderOpacity: 20,
@@ -42,64 +56,67 @@ export default function GlassEditor() {
     backgroundColor: "#ffffff",
   };
 
+  const defaultDarkConfig: GlassConfig = {
+    blur: 12,
+    backgroundOpacity: 15,
+    borderOpacity: 20,
+    borderWidth: 1,
+    borderRadius: 16,
+    backgroundColor: "#1a1a1a",
+  };
+
   const handleReset = () => {
-    setConfig(defaultConfig);
+    if (mode === "light") {
+      setLightConfig(defaultLightConfig);
+    } else {
+      setDarkConfig(defaultDarkConfig);
+    }
   };
 
   // Generate CSS string from config
-  const generateCSS = () => {
-    return `backdrop-filter: blur(${config.blur}px);
+  const generateCSS = (cfg: GlassConfig = config) => {
+    return `backdrop-filter: blur(${cfg.blur}px);
 background: ${hexToRgba(
-      config.backgroundColor,
-      config.backgroundOpacity / 100
+      cfg.backgroundColor,
+      cfg.backgroundOpacity / 100
     )};
-border: ${config.borderWidth}px solid ${hexToRgba(
-      config.backgroundColor,
-      config.borderOpacity / 100
+border: ${cfg.borderWidth}px solid ${hexToRgba(
+      cfg.backgroundColor,
+      cfg.borderOpacity / 100
     )};
-border-radius: ${config.borderRadius}px;`;
-  };
-
-  // Generate Tailwind classes
-  const generateTailwindClasses = () => {
-    const blurClass = `blur-[${config.blur}px]`;
-    const bgClass = `bg-[${hexToRgba(
-      config.backgroundColor,
-      config.backgroundOpacity / 100
-    )}]`;
-    const borderClass = `border-[${config.borderWidth}px] border-[${hexToRgba(
-      config.backgroundColor,
-      config.borderOpacity / 100
-    )}]`;
-    const radiusClass = `rounded-[${config.borderRadius}px]`;
-
-    return {
-      className: `${bgClass} backdrop-${blurClass} ${borderClass} ${radiusClass}`,
-      individual: {
-        blur: blurClass,
-        background: bgClass,
-        border: borderClass,
-        borderRadius: radiusClass,
-      },
-    };
+border-radius: ${cfg.borderRadius}px;`;
   };
 
   // Generate JSON config
   const generateJSON = () => {
     return JSON.stringify(
       {
-        blur: `${config.blur}px`,
-        background: hexToRgba(
-          config.backgroundColor,
-          config.backgroundOpacity / 100
-        ),
-        border: {
-          width: `${config.borderWidth}px`,
-          color: hexToRgba(config.backgroundColor, config.borderOpacity / 100),
+        light: {
+          blur: `${lightConfig.blur}px`,
+          background: hexToRgba(
+            lightConfig.backgroundColor,
+            lightConfig.backgroundOpacity / 100
+          ),
+          border: {
+            width: `${lightConfig.borderWidth}px`,
+            color: hexToRgba(lightConfig.backgroundColor, lightConfig.borderOpacity / 100),
+          },
+          borderRadius: `${lightConfig.borderRadius}px`,
+          css: generateCSS(lightConfig),
         },
-        borderRadius: `${config.borderRadius}px`,
-        css: generateCSS(),
-        tailwind: generateTailwindClasses(),
+        dark: {
+          blur: `${darkConfig.blur}px`,
+          background: hexToRgba(
+            darkConfig.backgroundColor,
+            darkConfig.backgroundOpacity / 100
+          ),
+          border: {
+            width: `${darkConfig.borderWidth}px`,
+            color: hexToRgba(darkConfig.backgroundColor, darkConfig.borderOpacity / 100),
+          },
+          borderRadius: `${darkConfig.borderRadius}px`,
+          css: generateCSS(darkConfig),
+        },
       },
       null,
       2
@@ -117,6 +134,24 @@ border-radius: ${config.borderRadius}px;`;
           Design your perfect glassmorphism style. Adjust properties in
           real-time and export the code.
         </p>
+        
+        {/* Mode Toggle */}
+        <div className="flex justify-center gap-2">
+          <Button
+            variant={mode === "light" ? "default" : "outline"}
+            onClick={() => setMode("light")}
+            className="gap-2"
+          >
+            ☀️ Light Mode
+          </Button>
+          <Button
+            variant={mode === "dark" ? "default" : "outline"}
+            onClick={() => setMode("dark")}
+            className="gap-2"
+          >
+            🌙 Dark Mode
+          </Button>
+        </div>
       </div>
 
       {/* Main Editor Layout */}
@@ -464,10 +499,11 @@ border-radius: ${config.borderRadius}px;`;
             <CardHeader>
               <CardTitle>Live Preview</CardTitle>
             </CardHeader>
-            <CardContent className="space-y-4">
+            <CardContent className="space-y-6">
+              {/* Main Preview - Visa Card */}
               <div className="relative min-h-[300px] rounded-lg overflow-hidden bg-gradient-to-br from-purple-600 via-pink-500 to-blue-600 p-8 flex items-center justify-center">
                 <div
-                  className={cn("p-8 transition-all duration-300")}
+                  className={cn("w-full max-w-sm h-56 transition-all duration-300 flex flex-col justify-between p-6")}
                   style={{
                     backdropFilter: `blur(${config.blur}px)`,
                     WebkitBackdropFilter: `blur(${config.blur}px)`,
@@ -482,21 +518,139 @@ border-radius: ${config.borderRadius}px;`;
                     borderRadius: `${config.borderRadius}px`,
                   }}
                 >
-                  <div className="space-y-3 text-center">
-                    <h3 className="text-2xl font-bold text-white drop-shadow-lg">
-                      Glass Effect
-                    </h3>
-                    <p className="text-white drop-shadow-md max-w-xs">
-                      This is your custom glassmorphism style.
-                    </p>
-                    <div className="flex gap-2 justify-center pt-2">
-                      <span className="px-3 py-1 rounded-full text-xs bg-black/30 text-white font-medium backdrop-blur-sm">
-                        Blur: {config.blur}px
-                      </span>
-                      <span className="px-3 py-1 rounded-full text-xs bg-black/30 text-white font-medium backdrop-blur-sm">
-                        Opacity: {config.backgroundOpacity}%
-                      </span>
+                  {/* Card Header with Visa Logo */}
+                  <div className="flex justify-between items-start">
+                    <div className="w-16 h-12 flex items-center justify-center">
+                      <Image 
+                        src="/visa-logo.svg" 
+                        alt="Visa" 
+                        width={64}
+                        height={48}
+                        className="drop-shadow-lg"
+                      />
                     </div>
+                  </div>
+
+                  {/* Card Number */}
+                  <div className="space-y-4">
+                    <div className="text-white drop-shadow-lg">
+                      <p className="text-xs opacity-70 mb-2">Card Number</p>
+                      <p className="text-2xl font-mono tracking-widest">4532 •••• •••• 1234</p>
+                    </div>
+
+                    {/* Card Details */}
+                    <div className="grid grid-cols-3 gap-4">
+                      <div>
+                        <p className="text-xs text-white/70 drop-shadow">CARDHOLDER</p>
+                        <p className="text-sm font-semibold text-white drop-shadow-lg">JOHN DOE</p>
+                      </div>
+                      <div>
+                        <p className="text-xs text-white/70 drop-shadow">EXPIRES</p>
+                        <p className="text-sm font-semibold text-white drop-shadow-lg">12/28</p>
+                      </div>
+                      <div>
+                        <p className="text-xs text-white/70 drop-shadow">CVV</p>
+                        <p className="text-sm font-semibold text-white drop-shadow-lg">•••</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Component Showcase Grid */}
+              <div className="space-y-3">
+                <h4 className="text-sm font-semibold">Component Examples</h4>
+                <div className="grid grid-cols-2 gap-3">
+                  {/* Card Component */}
+                  <div className="relative h-24 rounded-lg overflow-hidden bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 p-3 flex flex-col justify-center">
+                    <div
+                      className="p-3 rounded h-full flex flex-col justify-center"
+                      style={{
+                        backdropFilter: `blur(${config.blur}px)`,
+                        WebkitBackdropFilter: `blur(${config.blur}px)`,
+                        background: hexToRgba(
+                          config.backgroundColor,
+                          config.backgroundOpacity / 100
+                        ),
+                        border: `${config.borderWidth}px solid ${hexToRgba(
+                          config.backgroundColor,
+                          config.borderOpacity / 100
+                        )}`,
+                        borderRadius: `${config.borderRadius}px`,
+                      }}
+                    >
+                      <p className="text-xs font-semibold text-white drop-shadow">Card</p>
+                      <p className="text-xs text-white/80 drop-shadow">Glass style</p>
+                    </div>
+                  </div>
+
+                  {/* Button Component */}
+                  <div className="relative h-24 rounded-lg overflow-hidden bg-gradient-to-br from-cyan-500 via-blue-500 to-purple-500 p-3 flex items-center justify-center">
+                    <button
+                      className="px-4 py-2 text-xs font-medium text-white transition-all duration-300"
+                      style={{
+                        backdropFilter: `blur(${config.blur}px)`,
+                        WebkitBackdropFilter: `blur(${config.blur}px)`,
+                        background: hexToRgba(
+                          config.backgroundColor,
+                          config.backgroundOpacity / 100
+                        ),
+                        border: `${config.borderWidth}px solid ${hexToRgba(
+                          config.backgroundColor,
+                          config.borderOpacity / 100
+                        )}`,
+                        borderRadius: `${config.borderRadius}px`,
+                      }}
+                    >
+                      Glass Button
+                    </button>
+                  </div>
+
+                  {/* Modal Component */}
+                  <div className="relative h-24 rounded-lg overflow-hidden bg-gradient-to-br from-green-500 via-emerald-500 to-teal-500 p-3 flex items-center">
+                    <div
+                      className="p-2 w-full rounded"
+                      style={{
+                        backdropFilter: `blur(${config.blur}px)`,
+                        WebkitBackdropFilter: `blur(${config.blur}px)`,
+                        background: hexToRgba(
+                          config.backgroundColor,
+                          config.backgroundOpacity / 100
+                        ),
+                        border: `${config.borderWidth}px solid ${hexToRgba(
+                          config.backgroundColor,
+                          config.borderOpacity / 100
+                        )}`,
+                        borderRadius: `${config.borderRadius}px`,
+                      }}
+                    >
+                      <p className="text-xs font-semibold text-white drop-shadow">Modal</p>
+                      <p className="text-xs text-white/80 drop-shadow">Dialog content</p>
+                    </div>
+                  </div>
+
+                  {/* Navigation Component */}
+                  <div className="relative h-24 rounded-lg overflow-hidden bg-gradient-to-br from-orange-500 via-red-500 to-pink-500 p-3 flex items-end">
+                    <nav
+                      className="w-full p-2 rounded flex gap-2 justify-around"
+                      style={{
+                        backdropFilter: `blur(${config.blur}px)`,
+                        WebkitBackdropFilter: `blur(${config.blur}px)`,
+                        background: hexToRgba(
+                          config.backgroundColor,
+                          config.backgroundOpacity / 100
+                        ),
+                        border: `${config.borderWidth}px solid ${hexToRgba(
+                          config.backgroundColor,
+                          config.borderOpacity / 100
+                        )}`,
+                        borderRadius: `${config.borderRadius}px`,
+                      }}
+                    >
+                      <span className="text-xs text-white drop-shadow">Home</span>
+                      <span className="text-xs text-white drop-shadow">About</span>
+                      <span className="text-xs text-white drop-shadow">Contact</span>
+                    </nav>
                   </div>
                 </div>
               </div>
